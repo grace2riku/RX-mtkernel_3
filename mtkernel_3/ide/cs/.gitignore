@@ -1,0 +1,6 @@
+# CS+ のビルド出力、ユーザー別設定、生成された補助ファイル
+/DefaultBuild/
+/*.mtud
+/*.rcpe
+/SmartManual Docs/
+/品質記録情報(*,DefaultBuild).txt
