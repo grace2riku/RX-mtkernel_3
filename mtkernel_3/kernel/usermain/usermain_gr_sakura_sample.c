@@ -17,6 +17,7 @@
 #include <tk/tkernel.h>
 #include <string.h>
 #include "iodefine.h"
+#include "app/led.h"
 
 EXPORT void tsk_a(INT stacd, void *exinf);
 EXPORT void cmt2_hdr(UINT intno);
@@ -45,6 +46,8 @@ void (**vecttbl)(void) = __sectop("C$VECT");
 	if( (objid = tk_cre_tsk( &t_ctsk )) <= E_OK )		// tsk_aの生成
 		goto ERROR;
 	ObjID[TSK_A] = objid;
+	led_write( 0 );					// D2 off before enabling PA1
+	PORTA.PDR.BIT.B1 = 1;
 	if( tk_sta_tsk( ObjID[TSK_A], 0 ) != E_OK )		// tsk_aの起動
 		goto ERROR;
 
@@ -53,7 +56,6 @@ void (**vecttbl)(void) = __sectop("C$VECT");
 	if( tk_def_int( VECT( CMT2, CMI2 ), &t_dint ) != E_OK )	// CMT2割込みハンドラの定義
 		goto ERROR;
 
-	PORTA.PDR.BIT.B1 = 1;					// D2を有効
 	SYSTEM.PRCR.WORD = 0xA502;				// プロテクト解除
 	MSTP( CMT2 ) = 0;					// CMT2とCMT3のモジュールスタンバイを解除
 	SYSTEM.PRCR.WORD = 0xA500;				// プロテクト設定
@@ -73,11 +75,19 @@ ERROR:
 	return 0;
 }
 
+int led_write(int on)
+{
+	PORTA.PODR.BIT.B1 = on != 0;
+	return 0;
+}
+
 EXPORT void tsk_a(INT stacd, void *exinf)
 {
+	LedState led = { 0 };
+
 	while( 1 )  {
 		tk_slp_tsk( 500 );
-		PORTA.PODR.BIT.B1 ^= 1;				// D2の点滅
+		(void)led_step( &led );				// D2の点滅
 	}
 }
 

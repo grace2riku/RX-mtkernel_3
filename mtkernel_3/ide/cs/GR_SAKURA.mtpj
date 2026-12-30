@@ -1029,9 +1029,9 @@
       <ParentItem>bd885674-7442-4eb4-9e83-295e57145c53</ParentItem>
     </Instance>
     <Instance Guid="75187514-a265-498d-b30b-368156fcd1cc">
-      <Name>usermain.c</Name>
+      <Name>led.c</Name>
       <Type>File</Type>
-      <RelativePath>..\..\kernel\usermain\usermain.c</RelativePath>
+      <RelativePath>..\..\kernel\usermain\app\led.c</RelativePath>
       <TreeImageGuid>941832c1-fc3b-4e1b-94e8-01ea17128b42</TreeImageGuid>
       <ParentItem>bd885674-7442-4eb4-9e83-295e57145c53</ParentItem>
     </Instance>
@@ -2987,7 +2987,7 @@ _cfn_max_almid
       <SourceItem42-IndividualCompileOption-0>False</SourceItem42-IndividualCompileOption-0>
       <TimeTagModified-SourceItem43--0>-8585501352441780233</TimeTagModified-SourceItem43--0>
       <SourceItem43-IsLockedByUser>False</SourceItem43-IsLockedByUser>
-      <SourceItem43-BuildingTarget-0>False</SourceItem43-BuildingTarget-0>
+      <SourceItem43-BuildingTarget-0>True</SourceItem43-BuildingTarget-0>
       <SourceItem43-IndividualCompileOption-0>False</SourceItem43-IndividualCompileOption-0>
       <TimeTagModified-SourceItem44--0>-8585727034543383265</TimeTagModified-SourceItem44--0>
       <SourceItem44-IsLockedByUser>False</SourceItem44-IsLockedByUser>
