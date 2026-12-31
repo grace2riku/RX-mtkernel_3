@@ -18,6 +18,19 @@
 #include <string.h>
 #include "iodefine.h"
 #include "app/led.h"
+#include "app/button.h"
+
+static volatile unsigned long button_press_count;
+
+int button_read(void)
+{
+	return PORTA.PIDR.BIT.B7 == 0;	/* SW2 is active low */
+}
+
+void button_notify(void)
+{
+	++button_press_count;
+}
 
 EXPORT void tsk_a(INT stacd, void *exinf);
 EXPORT void cmt2_hdr(UINT intno);
@@ -28,6 +41,7 @@ EXPORT ID ObjID[OBJ_KIND_NUM];					// IDテーブル
 
 EXPORT INT usermain( void )
 {
+ButtonState button = { 0 };
 T_CTSK t_ctsk;
 T_DINT t_dint;
 ID objid;
@@ -70,7 +84,13 @@ void (**vecttbl)(void) = __sectop("C$VECT");
 		CMT.CMSTR1.BIT.STR3 = 1;			// タイマスタート
 	}
 
-	while( 1 )  tk_slp_tsk(TMO_FEVR);			// 起床待ち
+	PORTA.PDR.BIT.B7 = 0;
+	PORTA.PMR.BIT.B7 = 0;
+	while( 1 )  {
+		if( tk_dly_tsk( 10 ) != E_OK )
+			goto ERROR;
+		button_step( &button );
+	}
 ERROR:
 	return 0;
 }
